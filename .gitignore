@@ -1,0 +1,4 @@
+*.tmp
+*.log
+config.json
+state.json

@@ -1,0 +1,9 @@
+{
+  "repo": "GodAzrail/Tariff-Tools-Suite",
+  "branch": "main",
+  "installDir": "",
+  "checkIntervalMinutes": 10,
+  "autoUpdate": true,
+  "autoStart": true,
+  "githubToken": ""
+}
