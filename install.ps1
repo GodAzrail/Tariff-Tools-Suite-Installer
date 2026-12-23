@@ -1,4 +1,4 @@
-﻿param(
+param(
     [ValidateSet("Install", "Update", "Check", "RegisterTask", "UnregisterTask", "Guide")]
     [string]$Action = "Install",
     [string]$Repo = "",
