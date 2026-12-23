@@ -13,6 +13,46 @@ param(
 
 $ErrorActionPreference = "Stop"
 
+$script:MsgB64 = @{
+    "prompt_repo" = "0JLQstC10LTQuNGC0LUgR2l0SHViLdGA0LXQv9C+0LfQuNGC0L7RgNC40LkgKNC90LDQv9GA0LjQvNC10YAsIHVzZXJuYW1lL1RhcmlmZi1Ub29scy1TdWl0ZSDQuNC70LggVVJMKQ=="
+    "err_bad_repo" = "0KPQutCw0LfQsNC9INC90LXQutC+0YDRgNC10LrRgtC90YvQuSBHaXRIdWIt0YDQtdC/0L7Qt9C40YLQvtGA0LjQuS4="
+    "err_no_repo" = "R2l0SHViLdGA0LXQv9C+0LfQuNGC0L7RgNC40Lkg0L3QtSDQt9Cw0LTQsNC9LiDQn9C10YDQtdC00LDQudGC0LUgLVJlcG8gJ293bmVyL3JlcG8nINC40LvQuCAkZW52OlRUU19SRVBPLg=="
+    "err_no_sha" = "0J3QtSDRg9C00LDQu9C+0YHRjCDQv9C+0LvRg9GH0LjRgtGMIFNIQSDQv9C+0YHQu9C10LTQvdC10LPQviDQutC+0LzQvNC40YLQsCDQstC10YLQutC4ICd7MH0nLg=="
+    "err_zip_manifest" = "0JIg0LDRgNGF0LjQstC1INGA0LXQv9C+0LfQuNGC0L7RgNC40Y8g0L3QtSDQvdCw0LnQtNC10L0gbWFuaWZlc3QuanNvbi4="
+    "err_unpack_manifest" = "0J/QvtGB0LvQtSDRgNCw0YHQv9Cw0LrQvtCy0LrQuCDQvdC1INC90LDQudC00LXQvSBtYW5pZmVzdC5qc29uLg=="
+    "guide_title" = "PT09INCa0LDQuiDQtNC+0LHQsNCy0LjRgtGMINGA0LDRgdGI0LjRgNC10L3QuNC1INCyINCx0YDQsNGD0LfQtdGAICjQtNC10LvQsNC10YLRgdGPIDEg0YDQsNC3KSA9PT0="
+    "guide_path" = "0J/QsNC/0LrQsCDRgNCw0YHRiNC40YDQtdC90LjRjyAo0YPQttC1INGB0LrQvtC/0LjRgNC+0LLQsNC90LAg0LIg0LHRg9GE0LXRgCDQvtCx0LzQtdC90LApOg=="
+    "guide_s1" = "MS4g0J7RgtC60YDQvtC50YLQtSDRgdGC0YDQsNC90LjRhtGDINGA0LDRgdGI0LjRgNC10L3QuNC5INCyINC90YPQttC90L7QvCDQsdGA0LDRg9C30LXRgNC1Og=="
+    "guide_yandex" = "ICAgLSDQr9C90LTQtdC60YEu0JHRgNCw0YPQt9C10YA6ICBicm93c2VyOi8vZXh0ZW5zaW9ucy8="
+    "guide_s2" = "Mi4g0JLQutC70Y7Rh9C40YLQtSDRgtGD0LzQsdC70LXRgCAn0KDQtdC20LjQvCDRgNCw0LfRgNCw0LHQvtGC0YfQuNC60LAnICjQsiDQv9GA0LDQstC+0Lwg0LLQtdGA0YXQvdC10Lwg0YPQs9C70YMpLg=="
+    "guide_s3" = "My4g0J3QsNC20LzQuNGC0LUgJ9CX0LDQs9GA0YPQt9C40YLRjCDRgNCw0YHQv9Cw0LrQvtCy0LDQvdC90L7QtSDRgNCw0YHRiNC40YDQtdC90LjQtScu"
+    "guide_s4" = "NC4g0JLRgdGC0LDQstGM0YLQtSDQv9GD0YLRjCDQuNC3INCx0YPRhNC10YDQsCAoQ3RybCtWKSDQuCDQstGL0LHQtdGA0LjRgtC1INC/0LDQv9C60YMu"
+    "guide_s5" = "NS4g0J/RgNC4INC+0LHQvdC+0LLQu9C10L3QuNGP0YUg0L/RgNC+0YHRgtC+INC90LDQttC80LjRgtC1INC60L3QvtC/0LrRgyDQntCx0L3QvtCy0LjRgtGMINC90LAg0LrQsNGA0YLQvtGH0LrQtSDRgNCw0YHRiNC40YDQtdC90LjRjyDQuNC70Lgg0L/QtdGA0LXQt9Cw0L/Rg9GB0YLQuNGC0LUg0LHRgNCw0YPQt9C10YAu"
+    "guide_open" = "0J7RgtC60YDRi9GC0Ywg0YHRgtGA0LDQvdC40YbRgyDRgNCw0YHRiNC40YDQtdC90LjQuSDRgdC10LnRh9Cw0YE/IFsxXSBDaHJvbWUgIFsyXSDQr9C90LTQtdC60YEu0JHRgNCw0YPQt9C10YAgIFszXSBFZGdlICBbRW50ZXJdINCf0YDQvtC/0YPRgdGC0LjRgtGM"
+    "prompt_choice" = "0JLRi9Cx0L7RgA=="
+    "opening_url" = "0J7RgtC60YDRi9Cy0LDRjiB7MH0uLi4="
+    "browser_not_found" = "0JHRgNCw0YPQt9C10YAg0L3QtSDQvdCw0LnQtNC10L0g0LDQstGC0L7QvNCw0YLQuNGH0LXRgdC60LguINCh0YHRi9C70LrQsCDRgdC60L7Qv9C40YDQvtCy0LDQvdCwINCyINCx0YPRhNC10YA6IHswfQ=="
+    "err_task_create" = "0J3QtSDRg9C00LDQu9C+0YHRjCDRgdC+0LfQtNCw0YLRjCDQt9Cw0LTQsNGH0YMg0LIg0J/Qu9Cw0L3QuNGA0L7QstGJ0LjQutC1INC30LDQtNCw0L3QuNC5ICjQutC+0LQgezB9KS4="
+    "task_created" = "0JfQsNC00LDRh9CwINCw0LLRgtC+0L7QsdC90L7QstC70LXQvdC40Y8gJ3swfScg0YHQvtC30LTQsNC90LAgKNC/0YDQvtCy0LXRgNC60LAg0LrQsNC20LTRi9C1IHsxfSDQvNC40L0sINCx0LXQtyDQv9GA0LDQsiDQsNC00LzQuNC90LApLg=="
+    "task_deleted" = "0JfQsNC00LDRh9CwINCw0LLRgtC+0L7QsdC90L7QstC70LXQvdC40Y8gJ3swfScg0YPQtNCw0LvQtdC90LAu"
+    "task_not_found" = "0JfQsNC00LDRh9CwICd7MH0nINC90LUg0L3QsNC50LTQtdC90LAu"
+    "status_ok" = "0JDQutGC0YPQsNC70YzQvdC+OiB2ezB9ICh7MX0p"
+    "status_update" = "0JTQvtGB0YLRg9C/0L3QviDQvtCx0L3QvtCy0LvQtdC90LjQtTog0LrQvtC80LzQuNGCIHswfSAo0LvQvtC60LDQu9GM0L3Ri9C5OiB7MX0p"
+    "already_latest" = "0KPQttC1INGD0YHRgtCw0L3QvtCy0LvQtdC90LAg0LDQutGC0YPQsNC70YzQvdCw0Y8g0LLQtdGA0YHQuNGPIHZ7MH0gKHsxfSkg0LIgezJ9"
+    "downloading" = "0KHQutCw0YfQuNCy0LDQvdC40LUgezB9QHsxfSAoezJ9KS4uLg=="
+    "done_installed" = "0JPQvtGC0L7QstC+OiDQstC10YDRgdC40Y8gdnswfSAoezF9KSDRg9GB0YLQsNC90L7QstC70LXQvdCwINCyIHsyfQ=="
+    "hint_reload" = "0KfRgtC+0LHRiyDQuNC30LzQtdC90LXQvdC40Y8g0LLRgdGC0YPQv9C40LvQuCDQsiDRgdC40LvRgywg0L3QsNC20LzQuNGC0LUg0LrQvdC+0L/QutGDINCe0LHQvdC+0LLQuNGC0Ywg0L3QsCDQutCw0YDRgtC+0YfQutC1INGA0LDRgdGI0LjRgNC10L3QuNGPINC40LvQuCDQv9C10YDQtdC30LDQv9GD0YHRgtC40YLQtSDQsdGA0LDRg9C30LXRgC4="
+    "balloon_title" = "VGFyaWZmIFRvb2xzIFN1aXRlINC+0LHQvdC+0LLQu9GR0L0="
+    "balloon_msg" = "0KPRgdGC0LDQvdC+0LLQu9C10L3QsCDQstC10YDRgdC40Y8gdnswfSAoezF9KS4g0J3QsNC20LzQuNGC0LUg0J7QsdC90L7QstC40YLRjCDQvdCwINC60LDRgNGC0L7Rh9C60LUg0YDQsNGB0YjQuNGA0LXQvdC40Y8g0LjQu9C4INC/0LXRgNC10LfQsNC/0YPRgdGC0LjRgtC1INCx0YDQsNGD0LfQtdGALg=="
+}
+
+function Get-Msg {
+    param([string]$Key)
+    $b64 = $script:MsgB64[$Key]
+    if (-not $b64) { return $Key }
+    return [System.Text.Encoding]::UTF8.GetString([System.Convert]::FromBase64String($b64))
+}
+
 try {
     [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12 -bor 3072
 }
@@ -134,16 +174,16 @@ function Resolve-EffectiveConfig {
     if ($norm) { $cfg.repo = $norm }
 
     if (-not (Test-RepoConfigured $cfg.repo) -and -not $Silent) {
-        $inputRepo = Read-Host "Введите GitHub-репозиторий (например, username/Tariff-Tools-Suite или URL)"
+        $inputRepo = Read-Host (Get-Msg "prompt_repo")
         $normInput = Normalize-Repo $inputRepo
         if (-not (Test-RepoConfigured $normInput)) {
-            throw "Указан некорректный GitHub-репозиторий."
+            throw (Get-Msg "err_bad_repo")
         }
         $cfg.repo = $normInput
     }
 
     if (-not (Test-RepoConfigured $cfg.repo)) {
-        throw "GitHub-репозиторий не задан. Передайте -Repo 'owner/repo' или `$env:TTS_REPO."
+        throw (Get-Msg "err_no_repo")
     }
 
     $targetDir = if ([string]::IsNullOrWhiteSpace($cfg.installDir)) {
@@ -203,7 +243,7 @@ function Get-RemoteCommitSha {
     if ($sha -match '^[0-9a-fA-F]{40}$') {
         return $sha.ToLowerInvariant()
     }
-    throw "Не удалось получить SHA последнего коммита ветки '$BranchName'."
+    throw ((Get-Msg "err_no_sha") -f $BranchName)
 }
 
 function Download-And-Sync {
@@ -257,7 +297,7 @@ function Download-And-Sync {
             }
 
             if ($null -eq $bestPrefix) {
-                throw "В архиве репозитория не найден manifest.json."
+                throw (Get-Msg "err_zip_manifest")
             }
 
             $fullStagingRoot = [System.IO.Path]::GetFullPath($stagingDir)
@@ -292,7 +332,7 @@ function Download-And-Sync {
 
         $stagingManifest = Join-Path $stagingDir "manifest.json"
         if (-not (Test-Path -LiteralPath $stagingManifest)) {
-            throw "После распаковки не найден manifest.json."
+            throw (Get-Msg "err_unpack_manifest")
         }
 
         Ensure-Directory $TargetDir
@@ -378,23 +418,23 @@ function Show-InstallGuide {
     try { Set-Clipboard -Value $TargetDir } catch { }
 
     Write-Host ""
-    Write-Host "=== Как добавить расширение в браузер (делается 1 раз) ===" -ForegroundColor Cyan
-    Write-Host "Папка расширения (уже скопирована в буфер обмена):" -ForegroundColor Gray
+    Write-Host (Get-Msg "guide_title") -ForegroundColor Cyan
+    Write-Host (Get-Msg "guide_path") -ForegroundColor Gray
     Write-Host "  $TargetDir" -ForegroundColor Yellow
     Write-Host ""
-    Write-Host "1. Откройте страницу расширений в нужном браузере:"
+    Write-Host (Get-Msg "guide_s1")
     Write-Host "   - Google Chrome:   chrome://extensions/"
-    Write-Host "   - Яндекс.Браузер:  browser://extensions/"
+    Write-Host (Get-Msg "guide_yandex")
     Write-Host "   - Microsoft Edge:  edge://extensions/"
-    Write-Host "2. Включите тумблер 'Режим разработчика' (в правом верхнем углу)."
-    Write-Host "3. Нажмите 'Загрузить распакованное расширение'."
-    Write-Host "4. Вставьте путь из буфера (Ctrl+V) и выберите папку."
-    Write-Host "5. При обновлениях просто нажмите значок обновления (↻) на карточке расширения или перезапустите браузер."
+    Write-Host (Get-Msg "guide_s2")
+    Write-Host (Get-Msg "guide_s3")
+    Write-Host (Get-Msg "guide_s4")
+    Write-Host (Get-Msg "guide_s5")
     Write-Host ""
 
     if (-not $Silent) {
-        Write-Host "Открыть страницу расширений сейчас? [1] Chrome  [2] Яндекс.Браузер  [3] Edge  [Enter] Пропустить"
-        $choice = Read-Host "Выбор"
+        Write-Host (Get-Msg "guide_open")
+        $choice = Read-Host (Get-Msg "prompt_choice")
         $map = @{
             "1" = @{ Id = "chrome"; Url = "chrome://extensions/" }
             "2" = @{ Id = "yandex"; Url = "browser://extensions/" }
@@ -405,11 +445,11 @@ function Show-InstallGuide {
             $exe = Find-BrowserExe $sel.Id
             if ($exe) {
                 Start-Process -FilePath $exe -ArgumentList $sel.Url
-                Write-Host "Открываю $($sel.Url)..." -ForegroundColor Green
+                Write-Host ((Get-Msg "opening_url") -f $sel.Url) -ForegroundColor Green
             }
             else {
                 try { Set-Clipboard -Value $sel.Url } catch { }
-                Write-Host "Браузер не найден автоматически. Ссылка скопирована в буфер: $($sel.Url)" -ForegroundColor Yellow
+                Write-Host ((Get-Msg "browser_not_found") -f $sel.Url) -ForegroundColor Yellow
             }
         }
     }
@@ -452,18 +492,18 @@ function Register-AutoUpdateTask {
     $tr = "powershell.exe -NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File `"$workerPath`" -Action Update -Silent -NotifyOnUpdate"
     & schtasks.exe /Create /F /TN $TaskName /SC MINUTE /MO $mins /TR $tr | Out-Null
     if ($LASTEXITCODE -ne 0) {
-        throw "Не удалось создать задачу в Планировщике заданий (код $LASTEXITCODE)."
+        throw ((Get-Msg "err_task_create") -f $LASTEXITCODE)
     }
-    Write-Host "Задача автообновления '$TaskName' создана (проверка каждые $mins мин, без прав админа)." -ForegroundColor Green
+    Write-Host ((Get-Msg "task_created") -f $TaskName, $mins) -ForegroundColor Green
 }
 
 function Unregister-AutoUpdateTask {
     & schtasks.exe /Delete /F /TN $TaskName 2>$null | Out-Null
     if ($LASTEXITCODE -eq 0) {
-        Write-Host "Задача автообновления '$TaskName' удалена." -ForegroundColor Green
+        Write-Host ((Get-Msg "task_deleted") -f $TaskName) -ForegroundColor Green
     }
     else {
-        Write-Host "Задача '$TaskName' не найдена." -ForegroundColor Yellow
+        Write-Host ((Get-Msg "task_not_found") -f $TaskName) -ForegroundColor Yellow
     }
 }
 
@@ -512,10 +552,10 @@ function Invoke-Main {
         $state.lastCheckUtc = [DateTime]::UtcNow.ToString("o")
         Save-JsonFile -Path $StatePath -Object $state
         if ($hasManifest -and ($state.lastSha -eq $remoteSha)) {
-            Write-Host "Актуально: v$($state.version) ($shortSha)" -ForegroundColor Green
+            Write-Host ((Get-Msg "status_ok") -f $state.version, $shortSha) -ForegroundColor Green
         }
         else {
-            Write-Host "Доступно обновление: коммит $shortSha (локальный: $($state.lastSha))" -ForegroundColor Yellow
+            Write-Host ((Get-Msg "status_update") -f $shortSha, $state.lastSha) -ForegroundColor Yellow
         }
         return
     }
@@ -525,7 +565,7 @@ function Invoke-Main {
         $state.lastCheckUtc = [DateTime]::UtcNow.ToString("o")
         Save-JsonFile -Path $StatePath -Object $state
         if (-not $Silent) {
-            Write-Host "Уже установлена актуальная версия v$($state.version) ($shortSha) в $targetDir" -ForegroundColor Green
+            Write-Host ((Get-Msg "already_latest") -f $state.version, $shortSha, $targetDir) -ForegroundColor Green
             if ($Action -eq "Install") {
                 Show-InstallGuide -TargetDir $targetDir
             }
@@ -534,7 +574,7 @@ function Invoke-Main {
     }
 
     if (-not $Silent) {
-        Write-Host "Скачивание $($cfg.repo)@$($cfg.branch) ($shortSha)..." -ForegroundColor Cyan
+        Write-Host ((Get-Msg "downloading") -f $cfg.repo, $cfg.branch, $shortSha) -ForegroundColor Cyan
     }
 
     $newVersion = Download-And-Sync -RepoName $cfg.repo -BranchName $cfg.branch -AuthToken $cfg.githubToken -TargetDir $targetDir
@@ -549,16 +589,16 @@ function Invoke-Main {
     Save-JsonFile -Path $StatePath -Object $state
 
     if (-not $Silent) {
-        Write-Host "Готово: версия v$newVersion ($shortSha) установлена в $targetDir" -ForegroundColor Green
+        Write-Host ((Get-Msg "done_installed") -f $newVersion, $shortSha, $targetDir) -ForegroundColor Green
         if (-not $hasManifest -or $Action -eq "Install") {
             Show-InstallGuide -TargetDir $targetDir
         }
         else {
-            Write-Host "Чтобы изменения вступили в силу, нажмите значок обновления (↻) на карточке расширения или перезапустите браузер." -ForegroundColor Gray
+            Write-Host (Get-Msg "hint_reload") -ForegroundColor Gray
         }
     }
     elseif ($NotifyOnUpdate) {
-        Show-BalloonNotification -Title "Tariff Tools Suite обновлён" -Message "Установлена версия v$newVersion ($shortSha). Нажмите ↻ на карточке расширения или перезапустите браузер."
+        Show-BalloonNotification -Title (Get-Msg "balloon_title") -Message ((Get-Msg "balloon_msg") -f $newVersion, $shortSha)
     }
 }
 
