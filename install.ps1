@@ -159,6 +159,14 @@ function Resolve-EffectiveConfig {
     }
 }
 
+function Convert-ResponseContentToString {
+    param($Content)
+    if ($Content -is [byte[]]) {
+        return [System.Text.Encoding]::UTF8.GetString($Content)
+    }
+    return [string]$Content
+}
+
 function Get-RemoteCommitSha {
     param(
         [string]$RepoName,
@@ -170,8 +178,9 @@ function Get-RemoteCommitSha {
         try {
             $refsUrl = "https://github.com/$RepoName/info/refs?service=git-upload-pack"
             $resp = Invoke-WebRequest -Uri $refsUrl -UseBasicParsing -Headers @{ "User-Agent" = "TariffToolsSuite-CLI/1.0" } -TimeoutSec 20
+            $body = Convert-ResponseContentToString $resp.Content
             $pattern = "([0-9a-fA-F]{40})\s+refs/heads/$([Regex]::Escape($BranchName))(?:\0|\r|\n|$)"
-            if ($resp.Content -match $pattern) {
+            if ($body -match $pattern) {
                 return $Matches[1].ToLowerInvariant()
             }
         }
@@ -190,7 +199,7 @@ function Get-RemoteCommitSha {
 
     $apiUrl = "https://api.github.com/repos/$RepoName/commits/$([Uri]::EscapeDataString($BranchName))"
     $shaResp = Invoke-WebRequest -Uri $apiUrl -UseBasicParsing -Headers $headers -TimeoutSec 20
-    $sha = ([string]$shaResp.Content).Trim()
+    $sha = (Convert-ResponseContentToString $shaResp.Content).Trim()
     if ($sha -match '^[0-9a-fA-F]{40}$') {
         return $sha.ToLowerInvariant()
     }
